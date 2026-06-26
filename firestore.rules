@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /orders/{orderId} {
+      allow create: if true;                 // customer submits
+      allow read:   if true;                 // customer lookup + owner reads
+      allow update: if request.auth != null; // only the signed-in owner
+      allow delete: if request.auth != null;
+    }
+  }
+}

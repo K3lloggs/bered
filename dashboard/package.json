@@ -1,0 +1,25 @@
+{
+  "name": "bered-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Owner admin dashboard for Bered Jewelry repairs. Separate from the customer app; reads/writes the same Firestore project (bered-25245).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "seed-owner": "node scripts/seedOwner.mjs"
+  },
+  "dependencies": {
+    "firebase": "^12.15.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

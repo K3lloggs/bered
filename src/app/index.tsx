@@ -1,98 +1,40 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
+import { Button } from '../components/ui/Button';
+import { colors, spacing } from '../theme/tokens';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function Home() {
+  const insets = useSafeAreaInsets();
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <View style={[s.container, { paddingTop: insets.top, paddingBottom: insets.bottom + spacing.lg }]}>
+      <View style={s.hero}>
+        <Animated.Text entering={FadeIn.duration(600)} style={s.brand}>
+          BERED
+        </Animated.Text>
+        <Animated.Text entering={FadeInDown.delay(200).duration(500)} style={s.sub}>
+          Jewelry · Gifts · Repairs
+        </Animated.Text>
+      </View>
+
+      <Animated.View entering={FadeInDown.delay(350).duration(500)} style={s.actions}>
+        <Text style={s.pitch}>Bring your piece back to life. Submit a repair in under two minutes.</Text>
+        <Button label="Submit a repair" onPress={() => router.push('/intake/customer')} />
+        <Button label="Check repair status" variant="ghost" onPress={() => router.push('/status/lookup')} />
+      </Animated.View>
+
+      <Text style={s.address}>104 S 8th St, Unit 3 · Philadelphia, PA</Text>
+    </View>
   );
 }
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+const s = StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.bg, paddingHorizontal: spacing.lg },
+  hero: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  brand: { fontSize: 44, fontWeight: '300', letterSpacing: 12, color: colors.gold, marginBottom: spacing.sm },
+  sub: { fontSize: 11, letterSpacing: 4, textTransform: 'uppercase', color: colors.textDim },
+  actions: { gap: spacing.md, marginBottom: spacing.xl },
+  pitch: { fontSize: 14, color: colors.textMid, textAlign: 'center', lineHeight: 21, marginBottom: spacing.sm },
+  address: { fontSize: 11, letterSpacing: 0.5, color: colors.textDim, textAlign: 'center' },
 });
