@@ -1,10 +1,19 @@
 rules_version = '2';
 
-// Craft rules based on data in your Firestore database
-// allow write: if firestore.get(
-//    /databases/(default)/documents/users/$(request.auth.uid)).data.isAdmin;
 service firebase.storage {
   match /b/{bucket}/o {
+    // Customer repair photos. The MVP has no customer auth (the phone number is
+    // the identifier), so uploads are open — but constrained to image files
+    // under 10MB under the repairs/ prefix. Reads are public so the owner
+    // dashboard and the customer status screen can display the photos.
+    match /repairs/{orderId}/{photo} {
+      allow read: if true;
+      allow write: if request.resource != null
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Everything else stays locked down.
     match /{allPaths=**} {
       allow read, write: if false;
     }
